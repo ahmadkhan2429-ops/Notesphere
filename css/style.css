@@ -1,0 +1,253 @@
+/* NoteSphere Custom Design System & CSS Utilities */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #E53935;
+  --primary-hover: #D32F2F;
+  --secondary: #FF6F00;
+  --accent: #FF9800;
+  --bg-light: #EDEDED;
+  --bg-dark: #0F0F0F;
+  --card-light: #FFFFFF;
+  --card-dark: #1E1E1E;
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --radius-custom: 20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Poppins', sans-serif;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: #F3F4F6;
+}
+
+/* Glassmorphism UI */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-nav {
+  background: rgba(24, 24, 27, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Gradient Buttons & Text */
+.gradient-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
+}
+
+.gradient-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(229, 57, 53, 0.45);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating SVG Blobs Animation */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: blob-float 12s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  top: -8%;
+  left: -5%;
+  width: 380px;
+  height: 380px;
+  background: #E53935;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  top: 30%;
+  right: -5%;
+  width: 420px;
+  height: 420px;
+  background: #FF6F00;
+  animation-delay: 4s;
+}
+
+.blob-3 {
+  bottom: -5%;
+  left: 25%;
+  width: 350px;
+  height: 350px;
+  background: #FF9800;
+  animation-delay: 8s;
+}
+
+@keyframes blob-float {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.08); }
+  100% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Card Hover Animation */
+.note-card-hover {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.note-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+}
+
+.dark .note-card-hover:hover {
+  box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* Note Color Palettes */
+.note-color-white { background-color: #FFFFFF; color: #1F2937; }
+.note-color-yellow { background-color: #FEF08A; color: #713F12; }
+.note-color-blue { background-color: #BFDBFE; color: #1E3A8A; }
+.note-color-green { background-color: #BBF7D0; color: #14532D; }
+.note-color-orange { background-color: #FFEDD5; color: #7C2D12; }
+.note-color-pink { background-color: #FBCFE8; color: #831843; }
+.note-color-purple { background-color: #E9D5FF; color: #581C87; }
+.note-color-red { background-color: #FECACA; color: #7F1D1D; }
+.note-color-dark { background-color: #27272A; color: #F4F4F5; }
+
+.dark .note-color-white { background-color: #18181B; color: #F4F4F5; border: 1px solid rgba(255,255,255,0.08); }
+.dark .note-color-yellow { background-color: #423000; color: #FEF08A; }
+.dark .note-color-blue { background-color: #172554; color: #BFDBFE; }
+.dark .note-color-green { background-color: #052E16; color: #BBF7D0; }
+.dark .note-color-orange { background-color: #431407; color: #FFEDD5; }
+.dark .note-color-pink { background-color: #500724; color: #FBCFE8; }
+.dark .note-color-purple { background-color: #3B0764; color: #E9D5FF; }
+.dark .note-color-red { background-color: #450A0A; color: #FECACA; }
+.dark .note-color-dark { background-color: #121214; color: #F4F4F5; border: 1px solid rgba(255,255,255,0.1); }
+
+/* Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  animation: toast-in 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.toast.hiding {
+  animation: toast-out 0.3s ease forwards;
+}
+
+@keyframes toast-in {
+  from { transform: translateX(100%) scale(0.9); opacity: 0; }
+  to { transform: translateX(0) scale(1); opacity: 1; }
+}
+@keyframes toast-out {
+  from { transform: translateX(0) scale(1); opacity: 1; }
+  to { transform: translateX(100%) scale(0.9); opacity: 0; }
+}
+
+/* Animated Underline for Nav */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 50%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E53935, #FF6F00, #FF9800);
+  z-index: 10000;
+  width: 0%;
+  transition: width 0.1s linear;
+}

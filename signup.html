@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - NoteSphere Workspace</title>
+  <meta name="description" content="Create a free NoteSphere account and start taking notes today.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E53935',
+            brandOrange: '#FF6F00',
+            brandAccent: '#FF9800',
+            darkBg: '#0F0F0F'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="relative min-h-screen text-gray-800 dark:text-gray-100 bg-[#EDEDED] dark:bg-[#0F0F0F] flex items-center justify-center p-4 selection:bg-brandRed selection:text-white">
+
+  <!-- Background Animated Blobs -->
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Header Quick Controls -->
+  <div class="fixed top-6 right-6 z-50 flex items-center gap-3">
+    <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-amber-400 hover:scale-110 transition-transform">
+      <i class="fa-solid fa-moon icon-moon text-lg"></i>
+      <i class="fa-solid fa-sun icon-sun text-lg hidden"></i>
+    </button>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <main class="w-full max-w-md glass-card rounded-[32px] p-8 sm:p-10 shadow-2xl relative z-10 space-y-6">
+    
+    <!-- Logo & Title -->
+    <div class="text-center space-y-2">
+      <a href="index.html" class="inline-flex items-center gap-3 group mb-2">
+        <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+        <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white">Note<span class="gradient-text">Sphere</span></span>
+      </a>
+      <h1 class="font-heading font-bold text-2xl text-gray-900 dark:text-white">Create Account</h1>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Join NoteSphere today. Free forever.</p>
+    </div>
+
+    <!-- Signup Form -->
+    <form id="signup-form" onsubmit="
+      event.preventDefault();
+      const p1 = document.getElementById('pwd1').value;
+      const p2 = document.getElementById('pwd2').value;
+      if(p1 !== p2) {
+        window.showToast('Passwords do not match!', 'error');
+        return;
+      }
+      window.showToast('Account created successfully! Redirecting...', 'success');
+      setTimeout(() => window.location.href='app.html', 1000);
+    " class="space-y-4">
+      
+      <!-- Full Name -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Full Name</label>
+        <div class="relative">
+          <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="text" required placeholder="Alex Morgan" class="w-full bg-gray-100 dark:bg-zinc-800 text-sm text-gray-900 dark:text-gray-100 rounded-xl pl-11 pr-4 py-3 outline-none focus:ring-2 focus:ring-brandRed">
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Email Address</label>
+        <div class="relative">
+          <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="email" required placeholder="alex@example.com" class="w-full bg-gray-100 dark:bg-zinc-800 text-sm text-gray-900 dark:text-gray-100 rounded-xl pl-11 pr-4 py-3 outline-none focus:ring-2 focus:ring-brandRed">
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Password</label>
+        <div class="relative">
+          <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="password" id="pwd1" required placeholder="••••••••" class="w-full bg-gray-100 dark:bg-zinc-800 text-sm text-gray-900 dark:text-gray-100 rounded-xl pl-11 pr-4 py-3 outline-none focus:ring-2 focus:ring-brandRed">
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Confirm Password</label>
+        <div class="relative">
+          <i class="fa-solid fa-lock-keyhole absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="password" id="pwd2" required placeholder="••••••••" class="w-full bg-gray-100 dark:bg-zinc-800 text-sm text-gray-900 dark:text-gray-100 rounded-xl pl-11 pr-4 py-3 outline-none focus:ring-2 focus:ring-brandRed">
+        </div>
+      </div>
+
+      <!-- Terms Checkbox -->
+      <div class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+        <input type="checkbox" required id="terms" class="w-4 h-4 rounded text-brandRed focus:ring-brandRed">
+        <label for="terms">I agree to the <a href="#" class="text-brandRed underline">Terms of Service</a> & <a href="#" class="text-brandRed underline">Privacy Policy</a></label>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="ripple gradient-btn w-full py-3.5 rounded-xl font-bold text-sm shadow-lg hover:scale-[1.02] transition-transform">
+        Create Free Account
+      </button>
+
+    </form>
+
+    <!-- Footer Switch Link -->
+    <div class="text-center text-xs text-gray-500 dark:text-gray-400 pt-2">
+      Already have an account? 
+      <a href="login.html" class="font-bold text-brandRed hover:underline">Sign In</a>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

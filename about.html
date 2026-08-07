@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About NoteSphere - Modern Notes & Ideas Workspace</title>
+  <meta name="description" content="Learn about NoteSphere's mission, technology stack, and engineering team. Inspired by Google Keep.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E53935',
+            brandOrange: '#FF6F00',
+            brandAccent: '#FF9800',
+            darkBg: '#0F0F0F'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="relative min-h-screen text-gray-800 dark:text-gray-100 bg-[#EDEDED] dark:bg-[#0F0F0F] selection:bg-brandRed selection:text-white">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Background Animated Blobs -->
+  <div class="blob blob-1 opacity-30"></div>
+  <div class="blob blob-2 opacity-30"></div>
+
+  <!-- Floating Sticky Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 transition-transform duration-300" id="navbar">
+    <nav class="max-w-6xl mx-auto glass-nav rounded-2xl px-6 py-3 flex items-center justify-between shadow-lg">
+      
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+        <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white">Note<span class="gradient-text">Sphere</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Home</a>
+        <a href="app.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Dashboard</a>
+        <a href="about.html" class="nav-link active text-brandRed font-semibold">About</a>
+        <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Contact</a>
+        <a href="help.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Help</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4">
+        <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-amber-400 hover:scale-110 transition-transform">
+          <i class="fa-solid fa-moon icon-moon text-lg"></i>
+          <i class="fa-solid fa-sun icon-sun text-lg hidden"></i>
+        </button>
+
+        <a href="app.html" class="ripple gradient-btn px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md">
+          <span>Open Notes</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <button id="mobile-menu-btn" class="p-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-800">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN ABOUT CONTENT -->
+  <main class="relative pt-32 pb-20 px-4 max-w-5xl mx-auto z-10 space-y-20">
+
+    <!-- HERO SECTION -->
+    <section class="text-center space-y-6 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold text-brandRed uppercase tracking-wider shadow-sm">
+        <i class="fa-solid fa-rocket"></i> Our Journey & Philosophy
+      </div>
+      <h1 class="font-heading font-extrabold text-4xl sm:text-5xl text-gray-900 dark:text-white">
+        Crafting the Ultimate <span class="gradient-text">Notes Experience</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+        NoteSphere was created with a clear objective: to combine the intuitive fluidity of Google Keep with modern SaaS aesthetics, client-side privacy, and zero bloat.
+      </p>
+    </section>
+
+    <!-- MISSION & VISION GRID -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform">
+        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-brandRed flex items-center justify-center text-xl">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-gray-900 dark:text-white">Our Mission</h3>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+          To empower individuals, creators, and professionals to capture thoughts seamlessly without friction. We believe note-taking should be instant, colorful, and joyful.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-brandOrange flex items-center justify-center text-xl">
+          <i class="fa-solid fa-eye"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-gray-900 dark:text-white">Our Vision</h3>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+          Building a privacy-first workspace where user data remains under user ownership. No mandatory cloud signups, no intrusive ads, just pure productivity.
+        </p>
+      </div>
+    </section>
+
+    <!-- TECH STACK SHOWCASE -->
+    <section class="glass-card rounded-[32px] p-8 sm:p-12 space-y-8">
+      <div class="text-center max-w-md mx-auto space-y-2">
+        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">Technology Stack</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Powered by lightweight modern web standards</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+        
+        <div class="p-4 rounded-2xl bg-white/50 dark:bg-zinc-800/50 space-y-2 border border-gray-200/50 dark:border-gray-700/50">
+          <i class="fa-brands fa-html5 text-3xl text-orange-500"></i>
+          <h5 class="font-bold text-sm">HTML5</h5>
+          <p class="text-[11px] text-gray-400">Semantic Layout</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/50 dark:bg-zinc-800/50 space-y-2 border border-gray-200/50 dark:border-gray-700/50">
+          <i class="fa-brands fa-css3-alt text-3xl text-blue-500"></i>
+          <h5 class="font-bold text-sm">Tailwind CSS</h5>
+          <p class="text-[11px] text-gray-400">Modern Utility Styles</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/50 dark:bg-zinc-800/50 space-y-2 border border-gray-200/50 dark:border-gray-700/50">
+          <i class="fa-brands fa-js text-3xl text-amber-400"></i>
+          <h5 class="font-bold text-sm">Vanilla JS (ES6)</h5>
+          <p class="text-[11px] text-gray-400">Fast Reactive Logic</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/50 dark:bg-zinc-800/50 space-y-2 border border-gray-200/50 dark:border-gray-700/50">
+          <i class="fa-solid fa-hard-drive text-3xl text-emerald-500"></i>
+          <h5 class="font-bold text-sm">Local Storage</h5>
+          <p class="text-[11px] text-gray-400">Client-Side Storage</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/50 dark:bg-zinc-800/50 space-y-2 border border-gray-200/50 dark:border-gray-700/50">
+          <i class="fa-solid fa-wand-magic-sparkles text-3xl text-purple-500"></i>
+          <h5 class="font-bold text-sm">Font Awesome</h5>
+          <p class="text-[11px] text-gray-400">Vector Icons</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT TIMELINE -->
+    <section class="space-y-8">
+      <h3 class="font-heading font-extrabold text-2xl text-center text-gray-900 dark:text-white">Engineering Roadmap</h3>
+
+      <div class="space-y-6 max-w-2xl mx-auto border-l-2 border-brandRed/30 pl-6">
+        
+        <div class="relative space-y-1">
+          <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brandRed ring-4 ring-red-500/20"></div>
+          <span class="text-xs font-bold text-brandRed">Q1 2026</span>
+          <h4 class="font-heading font-bold text-lg">NoteSphere 1.0 Release</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Launched complete Google Keep inspired dashboard with local storage, export/import JSON, color palettes, and dark mode.</p>
+        </div>
+
+        <div class="relative space-y-1">
+          <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brandOrange"></div>
+          <span class="text-xs font-bold text-brandOrange">Q2 2026</span>
+          <h4 class="font-heading font-bold text-lg">Rich Text Formatting & Tags</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Added character counters, word counters, reading time estimators, and advanced search filters.</p>
+        </div>
+
+        <div class="relative space-y-1">
+          <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-gray-400"></div>
+          <span class="text-xs font-bold text-gray-400">Future</span>
+          <h4 class="font-heading font-bold text-lg">Encrypted Peer-to-Peer Sync</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Exploring optional end-to-end encrypted backup synchronization for multi-device power users.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-nav border-t border-gray-200 dark:border-gray-800 py-12 px-4 relative z-10 text-center text-xs text-gray-500">
+    <p>© 2026 NoteSphere Inc. All rights reserved.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center & FAQ - NoteSphere</title>
+  <meta name="description" content="Find answers to common questions, documentation, and user guides for NoteSphere.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E53935',
+            brandOrange: '#FF6F00',
+            brandAccent: '#FF9800',
+            darkBg: '#0F0F0F'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="relative min-h-screen text-gray-800 dark:text-gray-100 bg-[#EDEDED] dark:bg-[#0F0F0F] selection:bg-brandRed selection:text-white">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Background Animated Blobs -->
+  <div class="blob blob-2 opacity-30"></div>
+  <div class="blob blob-3 opacity-30"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 transition-transform duration-300" id="navbar">
+    <nav class="max-w-6xl mx-auto glass-nav rounded-2xl px-6 py-3 flex items-center justify-between shadow-lg">
+      
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+        <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white">Note<span class="gradient-text">Sphere</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Home</a>
+        <a href="app.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Dashboard</a>
+        <a href="about.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">About</a>
+        <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Contact</a>
+        <a href="help.html" class="nav-link active text-brandRed font-semibold">Help</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4">
+        <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-amber-400 hover:scale-110 transition-transform">
+          <i class="fa-solid fa-moon icon-moon text-lg"></i>
+          <i class="fa-solid fa-sun icon-sun text-lg hidden"></i>
+        </button>
+
+        <a href="app.html" class="ripple gradient-btn px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md">
+          <span>Open Notes</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <button id="mobile-menu-btn" class="p-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-800">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN HELP CENTER CONTENT -->
+  <main class="relative pt-32 pb-20 px-4 max-w-5xl mx-auto z-10 space-y-16">
+
+    <!-- SEARCH & HERO -->
+    <div class="text-center space-y-6 max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold text-brandRed uppercase tracking-wider shadow-sm">
+        <i class="fa-solid fa-circle-question"></i> Documentation & Support
+      </div>
+      <h1 class="font-heading font-extrabold text-4xl sm:text-5xl text-gray-900 dark:text-white">
+        How Can We <span class="gradient-text">Help You Today?</span>
+      </h1>
+
+      <!-- Instant Help Search Bar -->
+      <div class="relative max-w-xl mx-auto">
+        <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-base"></i>
+        <input type="text" id="help-search-input" placeholder="Search guides, backup questions, or features..." class="w-full glass-card text-gray-900 dark:text-gray-100 rounded-2xl pl-12 pr-6 py-4 outline-none focus:ring-2 focus:ring-brandRed text-sm shadow-xl">
+      </div>
+    </div>
+
+    <!-- SUPPORT CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <div class="glass-card p-6 rounded-[24px] text-center space-y-4 hover:translate-y-[-4px] transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-red-500/10 text-brandRed flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Getting Started</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          Learn how to create notes, pin priorities, set color tags, and organize your dashboard effectively.
+        </p>
+      </div>
+
+      <div class="glass-card p-6 rounded-[24px] text-center space-y-4 hover:translate-y-[-4px] transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-brandOrange flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Data & Backups</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          Discover how to export notes as JSON or TXT files and restore backups seamlessly anytime.
+        </p>
+      </div>
+
+      <div class="glass-card p-6 rounded-[24px] text-center space-y-4 hover:translate-y-[-4px] transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-keyboard"></i>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Keyboard Shortcuts</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          Master productivity hotkeys like Ctrl+N for new notes, Ctrl+F for search, and Ctrl+D for dark mode.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section class="space-y-6">
+      <h3 class="font-heading font-extrabold text-2xl text-center text-gray-900 dark:text-white mb-8">Frequently Asked Questions</h3>
+
+      <div class="max-w-3xl mx-auto space-y-4 faq-group" id="faq-list">
+        
+        <div class="glass-card rounded-2xl p-6 faq-item">
+          <button class="faq-accordion-header w-full flex items-center justify-between text-left font-heading font-semibold text-lg text-gray-900 dark:text-white">
+            <span>Will I lose my notes if I close my browser tab?</span>
+            <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+          </button>
+          <div class="faq-accordion-body hidden mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            No! NoteSphere automatically saves all your notes, pinned states, and color selections into your browser's LocalStorage instantly. They remain saved even after restarting your browser or computer.
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 faq-item">
+          <button class="faq-accordion-header w-full flex items-center justify-between text-left font-heading font-semibold text-lg text-gray-900 dark:text-white">
+            <span>How do I export my notes to text files?</span>
+            <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+          </button>
+          <div class="faq-accordion-body hidden mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            Hover over any note card in your dashboard and click the download icon (<i class="fa-solid fa-download"></i>). The note will immediately download as a formatted `.txt` file onto your device.
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 faq-item">
+          <button class="faq-accordion-header w-full flex items-center justify-between text-left font-heading font-semibold text-lg text-gray-900 dark:text-white">
+            <span>How do I switch between Grid and List view?</span>
+            <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+          </button>
+          <div class="faq-accordion-body hidden mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            In the dashboard top control bar, click the Grid icon (<i class="fa-solid fa-border-all"></i>) or List icon (<i class="fa-solid fa-list"></i>) to toggle your preferred layout view instantly.
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 faq-item">
+          <button class="faq-accordion-header w-full flex items-center justify-between text-left font-heading font-semibold text-lg text-gray-900 dark:text-white">
+            <span>Can I organize notes by custom color tags?</span>
+            <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+          </button>
+          <div class="faq-accordion-body hidden mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            Yes! NoteSphere supports 9 curated color palettes. Click the palette icon (<i class="fa-solid fa-palette"></i>) on any note card to change its color, and filter your dashboard by color using the sidebar.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STILL NEED HELP? -->
+    <section class="glass-card rounded-[32px] p-8 sm:p-12 text-center space-y-4">
+      <h3 class="font-heading font-bold text-2xl text-gray-900 dark:text-white">Still Have Questions?</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto">
+        Can't find the answer you are looking for? Reach out directly to our support team.
+      </p>
+      <a href="contact.html" class="inline-block gradient-btn px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg hover:scale-105 transition-transform">
+        Contact Support <i class="fa-solid fa-arrow-right ml-2"></i>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-nav border-t border-gray-200 dark:border-gray-800 py-12 px-4 relative z-10 text-center text-xs text-gray-500">
+    <p>© 2026 NoteSphere Inc. All rights reserved.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Search Filter for Help Page -->
+  <script>
+    document.getElementById('help-search-input')?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(q)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
