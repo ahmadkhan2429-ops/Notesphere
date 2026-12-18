@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmad Khan - Portfolio | NoteSphere</title>
+  <meta name="description" content="Portfolio of Ahmad Khan — BSCS Student (3rd Semester), FSc from GCU Lahore, creator of NoteSphere (Generative AI Project), Hospital Management System, and JWT Authentication System.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E53935',
+            brandOrange: '#FF6F00',
+            brandAccent: '#FF9800',
+            darkBg: '#0F0F0F'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="relative min-h-screen text-gray-800 dark:text-gray-100 bg-[#EDEDED] dark:bg-[#0F0F0F] selection:bg-brandRed selection:text-white">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Background Animated Blobs -->
+  <div class="blob blob-1 opacity-30"></div>
+  <div class="blob blob-2 opacity-30"></div>
+  <div class="blob blob-3 opacity-25"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 transition-transform duration-300" id="navbar">
+    <nav class="max-w-6xl mx-auto glass-nav rounded-2xl px-6 py-3 flex items-center justify-between shadow-lg">
+      
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+        <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white">Note<span class="gradient-text">Sphere</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Home</a>
+        <a href="app.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Dashboard</a>
+        <a href="portfolio.html" class="nav-link active text-brandRed font-semibold">Portfolio</a>
+        <a href="about.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">About</a>
+        <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Contact</a>
+        <a href="help.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-brandRed">Help</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4">
+        <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-amber-400 hover:scale-110 transition-transform" title="Toggle Theme">
+          <i class="fa-solid fa-moon icon-moon text-lg"></i>
+          <i class="fa-solid fa-sun icon-sun text-lg hidden"></i>
+        </button>
+
+        <a href="app.html" class="ripple gradient-btn px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md">
+          <span>Open Notes</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <button class="theme-toggle-btn w-9 h-9 rounded-full glass-card flex items-center justify-center text-gray-700 dark:text-amber-400">
+          <i class="fa-solid fa-moon icon-moon text-base"></i>
+          <i class="fa-solid fa-sun icon-sun text-base hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" class="p-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-800">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-card rounded-2xl p-6 flex flex-col gap-4 text-center shadow-xl">
+      <a href="index.html" class="text-gray-600 dark:text-gray-300">Home</a>
+      <a href="app.html" class="text-gray-600 dark:text-gray-300">Dashboard</a>
+      <a href="portfolio.html" class="font-semibold text-brandRed">Portfolio</a>
+      <a href="about.html" class="text-gray-600 dark:text-gray-300">About</a>
+      <a href="contact.html" class="text-gray-600 dark:text-gray-300">Contact</a>
+      <a href="help.html" class="text-gray-600 dark:text-gray-300">Help</a>
+    </div>
+  </header>
+
+  <!-- MAIN PORTFOLIO CONTENT -->
+  <main class="relative pt-32 pb-20 px-4 max-w-6xl mx-auto z-10 space-y-16">
+
+    <!-- PROFILE HERO SECTION -->
+    <section class="glass-card rounded-[32px] p-8 sm:p-12 shadow-xl relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        
+        <!-- Avatar & Quick Info -->
+        <div class="flex flex-col items-center text-center space-y-4">
+          <div class="w-32 h-32 rounded-3xl gradient-btn flex items-center justify-center text-white text-5xl font-heading font-extrabold shadow-2xl">
+            AK
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Open to Projects & Collaboration
+          </div>
+        </div>
+
+        <!-- Bio & Details -->
+        <div class="lg:col-span-2 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold text-brandRed uppercase tracking-wider shadow-sm">
+            <i class="fa-solid fa-code"></i> Developer Portfolio
+          </div>
+          <h1 class="font-heading font-extrabold text-4xl sm:text-5xl text-gray-900 dark:text-white">
+            Hi, I'm <span class="gradient-text">Ahmad Khan</span>
+          </h1>
+          <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+            A passionate <strong class="text-gray-900 dark:text-white">BSCS Student (3rd Semester)</strong> based in <strong class="text-gray-900 dark:text-white">Lahore</strong>, with an FSc background from <strong class="text-gray-900 dark:text-white">GCU (Government College University)</strong>. I enjoy building practical, modern web applications, backend security systems, and interactive software.
+          </p>
+
+          <!-- Quick Contact Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 text-xs font-medium">
+            <span class="glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-gray-700 dark:text-gray-200">
+              <i class="fa-solid fa-location-dot text-brandRed"></i> Lahore, Pakistan
+            </span>
+            <a href="mailto:noyankhan@gmail.com" class="glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-gray-700 dark:text-gray-200 hover:text-brandRed transition-colors">
+              <i class="fa-solid fa-envelope text-brandOrange"></i> noyankhan@gmail.com
+            </a>
+            <a href="tel:+923367865447" class="glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-gray-700 dark:text-gray-200 hover:text-brandRed transition-colors">
+              <i class="fa-solid fa-phone text-emerald-500"></i> +92 3367865447
+            </a>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://github.com/ahmadkhan2429-ops" target="_blank" rel="noopener noreferrer" class="ripple gradient-btn px-6 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-lg hover:scale-105 transition-transform">
+              <i class="fa-brands fa-github text-base"></i>
+              <span>GitHub Profile</span>
+            </a>
+            <a href="contact.html" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm text-gray-800 dark:text-gray-100 hover:text-brandRed transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brandRed">Academic Background</h2>
+        <h3 class="font-heading font-extrabold text-3xl text-gray-900 dark:text-white">Education</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 text-brandRed flex items-center justify-center text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-brandRed">Currently Enrolled</span>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">BS Computer Science (BSCS)</h4>
+            <p class="text-sm font-semibold text-brandOrange mt-1">3rd Semester</p>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+            Focusing on Data Structures, Object-Oriented Programming, Web Development, Operating Systems concepts, and Generative AI-assisted software engineering.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-brandOrange flex items-center justify-center text-xl">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500">Completed</span>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">FSc (Intermediate)</h4>
+            <p class="text-sm font-semibold text-brandOrange mt-1">Government College University (GCU), Lahore</p>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+            Completed Intermediate education at one of Lahore's premier institutions, building a strong analytical and mathematical foundation for Computer Science.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT: NOTESPHERE (GENERATIVE AI PROJECT) -->
+    <section class="glass-card rounded-[32px] p-8 sm:p-10 shadow-xl border border-brandRed/20 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 text-brandRed text-xs font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Featured Generative AI Project
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500">Live & Deployed</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="font-heading font-extrabold text-3xl text-gray-900 dark:text-white">
+            NoteSphere — Smart Notes Workspace
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+            I built <strong class="text-gray-900 dark:text-white">NoteSphere</strong> as my <strong class="text-brandRed">Generative AI Project</strong> — a Google Keep-inspired productivity web application featuring a glassmorphism UI, 9 color-coded note themes, real-time search, pinning, archiving, JSON/TXT export &amp; import, keyboard shortcuts, and persistent dark/light mode using browser LocalStorage.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Generative AI</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">HTML5</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Tailwind CSS</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Vanilla JS (ES6)</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">LocalStorage</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <a href="app.html" class="ripple gradient-btn px-6 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:scale-[1.02] transition-transform">
+            <i class="fa-solid fa-rocket text-xs"></i>
+            <span>Launch NoteSphere App</span>
+          </a>
+          <a href="https://github.com/ahmadkhan2429-ops" target="_blank" rel="noopener noreferrer" class="glass-card px-6 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 text-gray-800 dark:text-gray-100 hover:text-brandRed transition-colors">
+            <i class="fa-brands fa-github"></i>
+            <span>View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER PROJECTS & UPCOMING PROJECTS -->
+    <section class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brandRed">Work &amp; Roadmap</h2>
+        <h3 class="font-heading font-extrabold text-3xl text-gray-900 dark:text-white">Projects &amp; Upcoming Builds</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Project 1: Hospital Management System -->
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-hospital"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500">Completed</span>
+            </div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Hospital Management System</h4>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              A structured management system designed to streamline patient registration, doctor scheduling, appointments, and medical record tracking efficiently.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Management System</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Database &amp; CRUD</span>
+          </div>
+        </div>
+
+        <!-- Project 2: JWT Authentication System -->
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500">Completed</span>
+            </div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">JWT Authentication System</h4>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              A secure JSON Web Token (JWT) authentication and authorization system supporting user registration, login, protected routes, and stateless session verification.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">JWT</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Security &amp; Auth</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Project 1: Snake Game -->
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-brandOrange">Upcoming</span>
+            </div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Snake Game</h4>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              An interactive classic Snake arcade game featuring responsive keyboard controls, dynamic speed progression, collision detection, and high-score tracking.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Game Logic</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Upcoming</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Project 2: Print Spooler -->
+        <div class="glass-card p-8 rounded-[28px] space-y-4 hover:translate-y-[-4px] transition-transform flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-red-500/10 text-brandRed flex items-center justify-center text-xl">
+                <i class="fa-solid fa-print"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-brandOrange">Upcoming</span>
+            </div>
+            <h4 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Print Spooler</h4>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              A print job queuing and scheduling utility built to manage concurrent print requests, job priorities, buffer management, and status monitoring.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Queue &amp; Scheduling</span>
+            <span class="px-3 py-1 rounded-lg bg-white/60 dark:bg-zinc-800 text-xs font-semibold">Upcoming</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONNECT BANNER -->
+    <section class="glass-card rounded-[32px] p-8 sm:p-10 text-center space-y-5">
+      <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">Let's Connect</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+        Want to discuss a project, explore my code on GitHub, or reach out directly?
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+        <a href="https://github.com/ahmadkhan2429-ops" target="_blank" rel="noopener noreferrer" class="ripple gradient-btn px-6 py-3 rounded-xl flex items-center gap-2 shadow-md">
+          <i class="fa-brands fa-github"></i>
+          <span>github.com/ahmadkhan2429-ops</span>
+        </a>
+        <a href="mailto:noyankhan@gmail.com" class="glass-card px-5 py-3 rounded-xl flex items-center gap-2 hover:text-brandRed transition-colors">
+          <i class="fa-solid fa-envelope text-brandRed"></i>
+          <span>noyankhan@gmail.com</span>
+        </a>
+        <a href="tel:+923367865447" class="glass-card px-5 py-3 rounded-xl flex items-center gap-2 hover:text-brandRed transition-colors">
+          <i class="fa-solid fa-phone text-brandOrange"></i>
+          <span>+92 3367865447</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-nav border-t border-gray-200 dark:border-gray-800 py-12 px-4 relative z-10 text-center text-xs text-gray-500">
+    <p>© 2026 NoteSphere by Ahmad Khan. All rights reserved.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
